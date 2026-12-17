@@ -1,0 +1,26 @@
+.build/
+.swiftpm/
+Vendor/
+*.xcframework/
+*.a
+*.dylib
+*.metallib
+*.moc3
+*.json
+*.png
+*.wav
+.DS_Store
+
+Sample/Models/
+xcuserdata/
+*.xcuserstate
+
+# Tracked documentation and application artwork
+!Media/FacetKit.png
+!Media/macOS.png
+!Media/iPhone.png
+!Media/iPad.png
+!Sample/Assets.xcassets/Contents.json
+!Sample/Assets.xcassets/AppIcon.appiconset/Contents.json
+!Sample/Assets.xcassets/AppIcon.appiconset/iOS.png
+!Sample/Assets.xcassets/AppIcon.appiconset/Mac-*.png
