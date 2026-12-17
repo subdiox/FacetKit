@@ -12,12 +12,31 @@
 <p align="center">
   <a href="Sample/README.md">Run the sample</a> ·
   <a href="Media/iPad.png">iPad screenshot</a> ·
-  <a href="Documentation/Performance.md">Benchmarks</a>
+  <a href="#performance">Performance</a>
 </p>
 
 [Hiyori Momose © Live2D Inc.](https://www.live2d.com/en/learn/sample/model-terms/) · [Character notice](THIRD_PARTY_NOTICES.md#sample-screenshots)
 
 FacetKit is an experimental Swift 6 package. Its Metal renderer uses the Cubism Core C API. Only the comparison tools link the official Native Framework. See [feature coverage](Documentation/Coverage.md) and [blend and motion tests](Documentation/Parity.md).
+
+## Performance
+
+Across nine models on an Apple M4 Pro, FacetKit reduced median frame time by **15.5–49.8%** compared with the Cubism Native Framework 5-r.5 Metal renderer. Both used Cubism Core 6.0.1 at 1160 × 1052 on macOS 27.3.
+
+| Metric | Median reduction | Range across models |
+|---|---:|---:|
+| Frame time (median) | **29.9%** | 15.5–49.8% |
+| Frame time (95th percentile) | **38.8%** | 23.5–52.1% |
+| Time to first GPU completion | **26.6%** | 16.9–32.8% |
+| Process CPU usage | **34.0%** | 4.3–54.9% |
+| Resident memory at end of run | **42.9%** | 33.4–55.7% |
+| Peak resident memory | **36.6%** | 30.0–56.0% |
+
+For **Hiyori**, the model shown above, CPU usage fell from 11.13% to 6.16% of one core and resident memory fell from 74.3 to 49.0 MiB.
+
+Each row summarizes the percentage reduction calculated separately for each model. Frame timings cover an angle update through GPU completion. The other measurements include motion playback and physics at a 120 Hz target. These short, offscreen tests exclude UI and display presentation. Results on iPhone and iPad may differ.
+
+[Per-model results and reproduction steps](Documentation/Performance.md) · [Raw measurements](Documentation/Samples.md)
 
 ## Local installation
 
