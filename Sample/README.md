@@ -2,10 +2,11 @@
 
 One SwiftUI app for iPhone, iPad and Mac. Open the included Xcode project after preparing your local dependencies. XcodeGen is only needed to regenerate the project from project.yml.
 
-From the FacetKit root, with Xcode installed and selected, run the following commands. Skip the first if Vendor/FKCore.xcframework already exists.
+1. [Download Cubism SDK for Native](https://www.live2d.com/en/sdk/download/native/) and follow the [Core setup instructions](../README.md#local-installation) to generate `Vendor/FKCore.xcframework`. Skip this step if you already prepared the package.
+2. Choose a local model. For the character shown below, review the [Live2D sample terms](https://www.live2d.com/learn/sample/model-terms/) and get the complete [Hiyori folder](https://github.com/Live2D/CubismNativeSamples/tree/develop/Samples/Resources/Hiyori) from CubismNativeSamples. Keep the textures, motions and model files together.
+3. From the FacetKit root, adjust the model path and run the following commands.
 
 ```sh
-bash Scripts/prepare.sh /path/to/CubismSdkForNative-5-r.5/Core
 bash Scripts/sample.sh /path/to/Hiyori/Hiyori.model3.json
 open Sample/FacetSample.xcodeproj
 ```
