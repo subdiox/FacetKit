@@ -1,4 +1,26 @@
-# Physics verification
+# Physics
+
+`FacetAnimator.load(from:)` loads the physics file referenced by the model manifest. If `player.physics` is nil, check the Physics entry in FileReferences. The default scheduler advances the rig with the animator.
+
+## Set initial conditions
+
+Call this once after loading and setting your starting pose. Stabilization initializes the particles from the current model parameters.
+
+```swift
+import FacetKit
+
+@MainActor
+func preparePhysics(for player: FacetAnimator) {
+    guard let rig = player.physics else { return }
+    rig.wind = SIMD2<Float>(0.08, -0.03)
+    rig.gravity = SIMD2<Float>(0, -1)
+    rig.stabilize(player.model)
+}
+```
+
+Use `rig.reset()` to clear simulation state. Inspect `rig.chainCount` and `rig.strand(at:)` to debug inputs, outputs and particle positions. When managing the rig manually, disable the animator’s physics stage to avoid stepping it twice.
+
+## Physics verification
 
 The local comparison uses Native Framework 5-r.5 as a reference in a separate executable. FacetKit only links to Core. On Apple M4 Pro, 9 models plus one modified configuration × 2 scenarios × 361 samples gave **7,220 model frames**. The test compares all parameter values as Float after each update and rejects nonfinite differences. The largest absolute error was zero.
 
@@ -21,3 +43,5 @@ bash Benchmarks/traces.sh "$out/Compare" "$FK_TRACES" "$FK_TRACES/Variant/Varian
 swift test --filter comparePhysics
 swift test -c release --filter comparePhysics
 ```
+
+[All guides](../README.md#documentation)
