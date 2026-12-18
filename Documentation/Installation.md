@@ -1,6 +1,12 @@
 # Local installation
 
-Use a Mac with Xcode installed and selected. FacetKit targets macOS 15.7 and iOS / iPadOS 26.2 or later. You supply Cubism Core separately.
+Use a Mac with Xcode installed and selected. You supply Cubism Core separately.
+
+## Compatibility
+
+FacetKit and the sample build with deployment targets of macOS 14.0 and iOS / iPadOS 16.0. The unmodified Cubism Core 6.0.1 static libraries from Native 5-r.5 declare macOS 15.7 and iOS 26.2. The linker warns that these objects were built for a newer OS. Builds that treat linker warnings as errors may fail.
+
+The sample rendered on macOS 27.3 and in iPhone and iPad simulators running 17.0 and 18.5. The iOS device build was unsigned. Runtime compatibility with macOS 14, iOS 16 and iPadOS 16 remains unverified.
 
 ## 1. Download Cubism Core
 

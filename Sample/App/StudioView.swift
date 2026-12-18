@@ -11,8 +11,12 @@ struct StudioView: View {
             if let player {
                 Studio(player: player, name: name)
             } else if let failure {
-                ContentUnavailableView("Model unavailable", systemImage: "cube.transparent",
-                    description: Text(failure))
+                VStack {
+                    Label("Model unavailable", systemImage: "cube.transparent").font(.headline)
+                    Text(failure).foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.center)
+                .padding()
             } else {
                 ProgressView("Loading model")
             }

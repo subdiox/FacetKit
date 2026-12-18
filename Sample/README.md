@@ -11,7 +11,7 @@ bash Scripts/sample.sh /path/to/Hiyori/Hiyori.model3.json
 open Sample/FacetSample.xcodeproj
 ```
 
-Choose the FacetSample scheme and My Mac, an iPhone simulator or an iPad simulator. Run with Command-R. For physical iOS devices, select your signing team and a unique bundle identifier. The minimum systems are macOS 15.7 and iOS or iPadOS 26.2.
+Choose the FacetSample scheme and My Mac, an iPhone simulator or an iPad simulator. Run with Command-R. For physical iOS devices, select your signing team and a unique bundle identifier. The deployment targets are macOS 14.0 and iOS / iPadOS 16.0. See [compatibility](../Documentation/Installation.md#compatibility) for Core linker warnings and tested systems.
 
 Use a trusted, dedicated model folder. The staging script copies its **entire contents** into Sample/Models/Character, preserving relative paths. To switch models, move that directory outside Sample/Models and rerun the script. The ZIP excludes Sample/Models and Vendor. Built apps contain local assets and Core. See [third-party notices](../THIRD_PARTY_NOTICES.md) before sharing a build.
 

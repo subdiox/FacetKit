@@ -50,9 +50,15 @@ The table summarizes per-model reductions at 1160 × 1052 on macOS 27.3 with Cor
 
 ## Requirements
 
-- Xcode on a Mac with Swift 6 support
-- macOS 15.7+, iOS 26.2+ or iPadOS 26.2+ with Metal
-- Cubism Core from the Native SDK (tested with 5-r.5)
+Use Xcode with Swift 6, a Metal-capable device and Cubism Core from the Native SDK (tested with 5-r.5).
+
+| Platform | Deployment target | Sample app tested on |
+|---|---|---|
+| macOS | 14.0 | macOS 27.3 |
+| iOS | 16.0 | iPhone Simulator 17.0 and 18.5 |
+| iPadOS | 16.0 | iPad Simulator 17.0 and 18.5 |
+
+The sample builds for all three targets. We have yet to test it on the minimum OS versions or on physical iPhones and iPads. Cubism Core 6.0.1 targets newer OS versions, so the linker emits [version warnings](Documentation/Installation.md#compatibility).
 
 <a id="local-installation"></a>
 

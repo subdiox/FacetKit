@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "FacetKit",
-    platforms: [.macOS("15.7"), .iOS("26.2")],
+    platforms: [.macOS("14.0"), .iOS("16.0")],
     products: [.library(name: "FacetKit", targets: ["FacetKit"])],
     targets: [
         .binaryTarget(name: "FKCore", path: "Vendor/FKCore.xcframework"),

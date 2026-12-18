@@ -7,7 +7,7 @@ dir=$(mktemp -d "$PWD/Vendor/metal.XXXXXXXX")
 trap 'rm -rf "$dir"' EXIT
 sed -n '/^static NSString \*source = @R"($/,/^)"\;$/p' Sources/FKNative/FKRenderer.mm | sed '1d;$d' >"$dir/Facet.metal"
 test -s "$dir/Facet.metal"
-xcrun -sdk macosx metal -mmacosx-version-min=15.7 -DFK_PORTABLE=0 -DFK_ATLAS=0 -c "$dir/Facet.metal" -o "$dir/Facet.air"
+xcrun -sdk macosx metal -mmacosx-version-min=14.0 -DFK_PORTABLE=0 -DFK_ATLAS=0 -c "$dir/Facet.metal" -o "$dir/Facet.air"
 xcrun -sdk macosx metallib "$dir/Facet.air" -o "$dir/Facet.metallib"
 python3 - "$dir" <<'PY'
 from pathlib import Path

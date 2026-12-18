@@ -65,7 +65,7 @@ struct Controls: View {
             }
             .padding(22)
         }
-        .scrollBounceBehavior(.basedOnSize)
+        .bounceWhenNeeded()
         .onAppear {
             if !clips.isEmpty && !player.isPlaying { start(selection) }
         }
@@ -86,6 +86,16 @@ struct Controls: View {
         if player.play(clip.group, index: clip.index, loop: true, force: true) {
             selection = index
             player.advance(by: 0)
+        }
+    }
+}
+
+private extension View {
+    @ViewBuilder func bounceWhenNeeded() -> some View {
+        if #available(iOS 16.4, *) {
+            scrollBounceBehavior(.basedOnSize)
+        } else {
+            self
         }
     }
 }

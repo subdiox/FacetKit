@@ -21,12 +21,24 @@ struct Studio: View {
                     .background(.regularMaterial)
             }
         }
-        .onChange(of: zoom, initial: true) {
+        .observeInitial(zoom) {
             player.model.zoom = Float(zoom)
             player.model.offset = CGPoint(x: 0, y: 1 - zoom)
         }
-        .onChange(of: reduceMotion, initial: true) {
+        .observeInitial(reduceMotion) {
             if reduceMotion { rate = 30; paused = true }
+        }
+    }
+}
+
+private extension View {
+    @ViewBuilder func observeInitial<Value: Equatable>(
+        _ value: Value, perform action: @escaping () -> Void
+    ) -> some View {
+        if #available(iOS 17, *) {
+            onChange(of: value, initial: true) { action() }
+        } else {
+            onAppear(perform: action).onChange(of: value) { _ in action() }
         }
     }
 }
